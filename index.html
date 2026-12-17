@@ -296,16 +296,22 @@
     display: inline-block;
     padding: 18px 40px;
     min-height: 60px;
-    background: #2a2f38;
-    color: #8b93a1;
+    background: #f5b800;
+    color: #10131a;
     font-size: clamp(17px, 4.4vw, 20px);
     font-weight: 800;
     letter-spacing: 0.06em;
-    border: 2px solid #3a4150;
+    border: 2px solid #f5b800;
     border-radius: 10px;
-    cursor: not-allowed;
+    cursor: pointer;
     text-align: center;
     line-height: 1.35;
+    text-decoration: none;
+  }
+
+  .price-btn:hover {
+    background: #ffd94d;
+    border-color: #ffd94d;
   }
 
   .price-btn small {
@@ -450,7 +456,7 @@
     <p class="sub">A sign that guards your town has to be there on the worst day, not just the easy ones. So we built it so no single failure can silence it.</p>
     <ul class="plain">
       <li><strong>Two official feeds, not one.</strong> The sign listens to the National Weather Service and to FEMA — two separate government sources.</li>
-      <li><strong>It checks, day and night.</strong> Every few minutes, the sign asks both feeds: is there an alert for our area right now?</li>
+      <li><strong>It checks, day and night.</strong> Every minute, the sign asks both feeds: is there an alert for our area right now?</li>
       <li><strong>A watchdog watches the watcher.</strong> If anything ever stalls, it starts itself again and raises a flag for us to see.</li>
       <li><strong>It does not give up.</strong> If a feed hiccups, the sign tries again on its own. And an alert that was already checked and proven true is never dropped over one bad connection.</li>
       <li><strong>It proves itself in public.</strong> Once a month, every sign runs a test where everybody can see it. You never have to take our word that it works.</li>
@@ -469,24 +475,27 @@
             <li>The term runs in full &mdash; <strong>12 months or 24</strong>. When your term is up, it goes month to month. Then you can stop with 30 days&rsquo; notice.</li>
       <li><strong>What you get:</strong> the sign on your website — your logo and your words in the middle, in your colors. Change your message any time: sign in, type the new one, hit save.</li>
             <li><strong>One price covers your entire website</strong> &mdash; every page. Additional pages do not cost extra. We recommend it on every page, so nobody misses an alert. A second website is a second sign.</li>
-      <li><strong>What never changes:</strong> our logos stand on both ends of the sign, full height. And when there is an AMBER Alert or a bad storm warning for your area, the sign turns gold with blue letters and says the official words, word for word. You cannot turn that off. We will not turn it off for you. That is the point of the sign.</li>
+      <li><strong>The marks:</strong> our logos stand on both ends of your sign. Want them off your message? <strong>$5 more a month</strong> takes them off. When an alert takes over, the marks always show &mdash; that is the uniform.</li>
+      <li><strong>What never changes:</strong> when there is an AMBER Alert or a bad storm warning for your area, the sign turns gold with blue letters and says the official words, word for word. You cannot turn that off. We will not turn it off for you. That is the point of the sign.</li>
       <li><strong>Your words are your words.</strong> We do not read them first and we do not approve them. The only lines are the law. If you hang something vile between our logos, we can pull your sign. That is the whole rule.</li>
-      <li>If we pull your sign for breaking this rule, your 12 months ends that day. You owe nothing more. We owe nothing more.</li>
-      <li><strong>Every sign tests itself in public once a month</strong>, where everybody can see it.</li>
+      <li>If we pull your sign for breaking this rule, your term ends that day — 12 months or 24. You owe nothing more. We owe nothing more.</li>
+      <li><strong>Every sign tests itself in public</strong> — every Wednesday at 11 AM through January 6, then the first Wednesday of every month — where everybody can see it.</li>
       <li><strong>When you pay, here is what happens:</strong> we send you your sign-in and your one line of code. You paste it on your site — or we help you, free — and your sign is live the same day.</li>
     </ul>
     <p class="sub" style="margin-top:26px;"><strong style="color:#ffd94d;">About second chances:</strong> if we pull your sign, it is not forever — unless what you did was against the law. After one year you may ask for it back. We will look at how you ask and how you have carried yourself. If we say yes, that is your second chance. There is no third.</p>
   </section>
 
-  <!-- SIGN UP (DISABLED) -->
+  <!-- SIGN UP -->
   <section class="block">
     <p class="kicker">Get the sign</p>
     <h2>Put it on your site</h2>
     <div class="prices">
-      <div class="price-btn" role="button" aria-disabled="true">$19.77 a month<small>12 months</small></div>
-      <div class="price-btn" role="button" aria-disabled="true">$15.99 a month<small>24 months</small></div>
+      <a class="price-btn" href="https://buy.stripe.com/dRmbJ17M27xo0Km4900gw0h">$19.77 a month<small>12 months &middot; marks on</small></a>
+      <a class="price-btn" href="https://buy.stripe.com/cNieVdgiy5pg64G6h80gw0i">$15.99 a month<small>24 months &middot; marks on</small></a>
+      <a class="price-btn" href="https://buy.stripe.com/fZu3cvaYe7xoeBc0WO0gw0j">$24.77 a month<small>12 months &middot; marks off your message</small></a>
+      <a class="price-btn" href="https://buy.stripe.com/28EaEX1nE8Bsct47lc0gw0k">$20.99 a month<small>24 months &middot; marks off your message</small></a>
     </div>
-    <p class="soon">Sign-ups open soon.</p>
+    <p class="soon">Patent pending — U.S. Application # 64/222,408</p>
   </section>
 
   <!-- FOOTER -->
@@ -494,7 +503,6 @@
     <p class="sponsor">Sponsored by AOBE Inc.</p>
     <img class="sponsor-logo" src="aobe-logo-gold.png" alt="AOBE — gold emblem">
     <p class="copy">&copy; 2026 AOBE Incorporated &middot; Laporte, Colorado</p>
-    <p class="preview-note">Private preview — this site is not live</p>
   </footer>
 
 </div>
