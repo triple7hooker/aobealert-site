@@ -80,6 +80,7 @@
     overflow: hidden;
     box-shadow: 0 14px 44px rgba(0, 0, 0, 0.55);
     background: linear-gradient(180deg, #ffe066 0%, #ffc933 55%, #f5a300 100%);
+    border-bottom: 3px solid #b97e00;
   }
 
   .sign .cap {
@@ -100,49 +101,62 @@
     vertical-align: middle;
     text-align: center;
     padding: 12px 14px;
+    overflow: hidden;
     background: linear-gradient(180deg, #ffe066 0%, #ffc933 55%, #f5a300 100%);
   }
 
-  .sign .badge {
-    display: none;
-    background: #c8102e;
+  /* The moving line — the production AOBE Stats billboard cycle,
+     ported faithfully: the words sit fenced in the middle, still if
+     they fit, running left at a slow walking pace only if they are
+     wider than the middle. The flash, the run and the long hold are
+     paced by the script at the bottom of the page. */
+  .sign .bbin {
+    display: inline-block;
+    white-space: nowrap;
+    will-change: transform;
+    color: #0070f0;
+    font-size: clamp(18px, 4.4vw, 28px);
+    font-weight: 900;
+    line-height: 1.22;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  .sign.long .bbin { font-size: clamp(13px, 3.1vw, 19px); }
+
+  .sign .lead {
+    background: #b00020;
     color: #ffffff;
-    font-size: clamp(11px, 2.8vw, 14px);
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    padding: 3px 12px;
-    border-radius: 999px;
-    margin-bottom: 6px;
-    text-transform: uppercase;
+    border-radius: 6px;
+    padding: 1px 10px;
+    margin-right: 6px;
+    white-space: nowrap;
   }
 
-  .sign.alert .badge { display: inline-block; }
-
-  .sign .msg {
-    display: block;
-    width: 100%;
-    color: #0057c8;
-    font-size: clamp(15px, 3.9vw, 24px);
-    font-weight: 800;
-    line-height: 1.25;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
+  .sign.bb-run .bbin {
+    transform: translateX(calc(-1 * var(--bbshift, 0px)));
+    transition: transform var(--bbdur, 6s) linear;
   }
 
-  .sign.long .msg { font-size: clamp(13px, 3.1vw, 19px); }
+  .sign.bb-flash { animation: bbflash 2.9s linear 1; }
 
-  .sign.flash .mid { animation: bbflash 1.1s ease-in-out 1; }
+  /* Alert states: same gold board, red rule underneath, red lead
+     badge — and a slightly quicker flash, exactly like production. */
+  .sign.alert { border-bottom: 4px solid #b00020; }
+
+  .sign.alert.bb-flash { animation-duration: 2.2s; }
 
   @keyframes bbflash {
-    0%, 100% { opacity: 1; }
-    20% { opacity: 0.25; }
-    40% { opacity: 1; }
-    60% { opacity: 0.25; }
-    80% { opacity: 1; }
+    0% { opacity: 1; } 12% { opacity: .1; } 24% { opacity: 1; }
+    36% { opacity: .1; } 48% { opacity: 1; } 60% { opacity: .1; }
+    72% { opacity: 1; } 84% { opacity: .1; } 96%, 100% { opacity: 1; }
   }
 
+  /* Static fallback (reduced motion): the words wrap and sit still. */
+  .sign.rm .bbin { white-space: normal; }
+
   @media (prefers-reduced-motion: reduce) {
-    .sign.flash .mid { animation: none; }
+    .sign, .sign .bbin { animation: none; transition: none; }
   }
 
   .demo-note {
@@ -370,35 +384,27 @@
   <div class="demo-block">
     <div class="demo-item">
       <p class="demo-label">Demo — A Message</p>
-      <div class="sign" id="msgSign" aria-label="Demo of the AOBE Alert sign showing a customer message">
+      <div class="sign long" id="demoMsg" aria-label="Demo of the AOBE Alert sign running a customer message">
         <div class="cap"><img src="aobe-alert-logo.png" alt="AOBE Alert"></div>
-        <div class="mid">
-          <span class="msg">Grand Opening Saturday &middot; Main Street Hardware &middot; Open 8 to 6</span>
-        </div>
+        <div class="mid"><span class="bbin">Grand Opening Saturday &middot; Main Street Hardware &middot; 214 Elm Street &middot; Open 8 to 6 &middot; Free coffee and donuts &middot; Tool sale up to 40% off &middot; Bring the whole family &middot; See you there</span></div>
         <div class="cap"><img src="aobe-alert-logo.png" alt="AOBE Alert"></div>
       </div>
     </div>
 
     <div class="demo-item">
       <p class="demo-label">Demo — AMBER Alert (Demo Only)</p>
-      <div class="sign alert long" aria-label="Demo of the AOBE Alert sign showing an AMBER alert">
+      <div class="sign" id="demoAmber" aria-label="Demo of the AOBE Alert sign being taken over by an AMBER alert, then restoring the message">
         <div class="cap"><img src="aobe-alert-logo.png" alt="AOBE Alert"></div>
-        <div class="mid">
-          <span class="badge">&#9888; AMBER ALERT</span>
-          <span class="msg">Demo Only — This is not a real alert. In a real AMBER Alert, the official words appear here, word for word.</span>
-        </div>
+        <div class="mid"><span class="bbin">Main Street Hardware &middot; Open 8 to 6</span></div>
         <div class="cap"><img src="aobe-alert-logo.png" alt="AOBE Alert"></div>
       </div>
     </div>
 
     <div class="demo-item">
       <p class="demo-label">Demo — Weather Alert (Demo Only)</p>
-      <div class="sign alert long" aria-label="Demo of the AOBE Alert sign showing a weather alert">
+      <div class="sign" id="demoWeather" aria-label="Demo of the AOBE Alert sign being taken over by a weather alert, then restoring the message">
         <div class="cap"><img src="aobe-alert-logo.png" alt="AOBE Alert"></div>
-        <div class="mid">
-          <span class="badge">&#9888; WEATHER ALERT</span>
-          <span class="msg">Demo Only — This is not a real warning. In a real storm warning, the National Weather Service words appear here, word for word.</span>
-        </div>
+        <div class="mid"><span class="bbin">Main Street Hardware &middot; Open 8 to 6</span></div>
         <div class="cap"><img src="aobe-alert-logo.png" alt="AOBE Alert"></div>
       </div>
     </div>
@@ -452,7 +458,7 @@
     <ul class="plain">
       <li>AOBE Alert costs <strong>$19.77 a month</strong>. 12-month subscription. That is the whole price. No other fees.</li>
       <li>Or <strong>$15.99 a month</strong>. 24-month subscription.</li>
-            <li>When your term is up, it goes <strong>month to month</strong>. Stop any time with 30 days&rsquo; notice.</li>
+            <li>The term runs in full &mdash; <strong>12 months or 24</strong>. When your term is up, it goes month to month. Then you can stop with 30 days&rsquo; notice.</li>
       <li><strong>What you get:</strong> the sign on your website — your logo and your words in the middle, in your colors. Change your message any time: sign in, type the new one, hit save.</li>
       <li><strong>What never changes:</strong> our logos stand on both ends of the sign, full height. And when there is an AMBER Alert or a bad storm warning for your area, the sign turns gold with blue letters and says the official words, word for word. You cannot turn that off. We will not turn it off for you. That is the point of the sign.</li>
       <li><strong>Your words are your words.</strong> We do not read them first and we do not approve them. The only lines are the law. If you hang something vile between our logos, we can pull your sign. That is the whole rule.</li>
@@ -485,16 +491,162 @@
 </div>
 
 <script>
-  // Gentle flash on the message demo only — the three demo signs are static
-  // so a visitor can read all three states at once.
+  // The demo signs run the production AOBE Stats billboard cycle,
+  // ported faithfully — NO SPEED READING:
+  //   1. a short flash burst to grab the eye (4 pulses, 2.9s;
+  //      alert states flash a bit quicker, 2.2s),
+  //   2. the message runs — sitting still if it fits, scrolling left
+  //      at a slow walking pace (35 px/s) only if it is wider than
+  //      the middle of the sign,
+  //   3. a long still hold (10s base plus ~1s per 2.5 words),
+  //   then the burst comes again.
+  // The two alert demos play the whole product story on a loop: the
+  // customer's message is up, the alert TAKES OVER, holds, and the
+  // message RESTORES itself. In the real sign an alert interrupts
+  // the instant it is verified, at any point in the cycle — the
+  // demos shorten the message's hold so a visitor sees the takeover
+  // within a few seconds instead of waiting for a real emergency.
   (function () {
-    var sign = document.getElementById('msgSign');
-    if (!sign) return;
-    setInterval(function () {
-      sign.classList.remove('flash');
-      void sign.offsetWidth;
-      sign.classList.add('flash');
-    }, 6000);
+    var LONG_MSG = "Grand Opening Saturday \u00B7 Main Street Hardware \u00B7 214 Elm Street \u00B7 Open 8 to 6 \u00B7 Free coffee and donuts \u00B7 Tool sale up to 40% off \u00B7 Bring the whole family \u00B7 See you there";
+    var SHORT_MSG = "Main Street Hardware \u00B7 Open 8 to 6";
+    var AMBER_TXT = "DEMO ONLY \u2014 This is not a real alert. In a real AMBER Alert, the official words appear here, word for word.";
+    var WX_TXT = "DEMO ONLY \u2014 This is not a real warning. In a real storm warning, the National Weather Service words appear here, word for word.";
+    var DEMO_MSG_HOLD = 4500;
+
+    var reduced = window.matchMedia &&
+      matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var forceAlert = /[?&]demo=alert\b/.test(window.location.search) ||
+      window.location.hash === "#demo-alert";
+
+    function Player(sign, scenes) {
+      this.sign = sign;
+      this.mid = sign.querySelector(".mid");
+      this.bbin = sign.querySelector(".bbin");
+      this.scenes = scenes;
+      this.idx = 0;
+      this.timer = null;
+      this.shift = 0;
+      this.dur = 0;
+      this.hold = 0;
+    }
+
+    Player.prototype.stop = function () {
+      if (this.timer) { clearTimeout(this.timer); this.timer = null; }
+    };
+
+    Player.prototype.after = function (ms, fn) {
+      var self = this;
+      this.stop();
+      this.timer = setTimeout(function () { self.timer = null; fn(); }, ms);
+    };
+
+    Player.prototype.setScene = function (i, play) {
+      var sc = this.scenes[i];
+      this.idx = i;
+      this.sign.classList.toggle("alert", !!sc.alert);
+      this.sign.classList.toggle("long", !!sc.long);
+      this.bbin.innerHTML = (sc.lead
+        ? '<span class="lead">' + sc.lead + "</span> "
+        : "") + sc.text;
+      this.measure(sc);
+      if (play) this.flash(sc);
+    };
+
+    Player.prototype.measure = function (sc) {
+      var mid = this.mid, bbin = this.bbin;
+      mid.style.textAlign = "center";
+      var words = (bbin.textContent || "").trim().split(/\s+/)
+        .filter(Boolean).length;
+      this.hold = (typeof sc.hold === "number")
+        ? sc.hold
+        : 10000 + Math.round(words / 2.5) * 1000;
+      var over = bbin.offsetWidth - (mid.clientWidth - 20);
+      this.shift = 0;
+      this.dur = 0;
+      if (over > 0) {
+        this.shift = over + 10;
+        this.dur = Math.max(4000, Math.round(this.shift / 35) * 1000);
+        mid.style.textAlign = "left";
+        this.sign.style.setProperty("--bbshift", this.shift + "px");
+        this.sign.style.setProperty("--bbdur", (this.dur / 1000) + "s");
+      }
+    };
+
+    Player.prototype.flash = function (sc) {
+      var self = this;
+      this.sign.classList.remove("bb-run");
+      void this.sign.offsetWidth;
+      this.sign.classList.add("bb-flash");
+      this.after(sc.alert ? 2200 : 2900, function () { self.run(); });
+    };
+
+    Player.prototype.run = function () {
+      var self = this;
+      this.sign.classList.remove("bb-flash");
+      if (this.shift > 0) {
+        void this.sign.offsetWidth;
+        this.sign.classList.add("bb-run");
+      }
+      this.after(this.dur + this.hold, function () {
+        self.setScene((self.idx + 1) % self.scenes.length, true);
+      });
+    };
+
+    Player.prototype.start = function () { this.setScene(0, true); };
+
+    Player.prototype.showStatic = function (i) {
+      this.stop();
+      this.sign.classList.remove("bb-flash", "bb-run");
+      this.setScene(i, false);
+    };
+
+    function build(id, scenes) {
+      var el = document.getElementById(id);
+      return el ? new Player(el, scenes) : null;
+    }
+
+    var msgPlayer = build("demoMsg", [
+      { text: LONG_MSG, long: true }
+    ]);
+    var amberPlayer = build("demoAmber", [
+      { text: SHORT_MSG, hold: DEMO_MSG_HOLD },
+      { text: AMBER_TXT, alert: true, long: true, lead: "\u26A0 AMBER ALERT" }
+    ]);
+    var wxPlayer = build("demoWeather", [
+      { text: SHORT_MSG, hold: DEMO_MSG_HOLD },
+      { text: WX_TXT, alert: true, long: true, lead: "\u26A0 WEATHER ALERT" }
+    ]);
+    var players = [msgPlayer, amberPlayer, wxPlayer].filter(Boolean);
+
+    if (reduced) {
+      // Static fallback: the words wrap and sit still. The message
+      // demo shows its message; the two alert demos rest on their
+      // (clearly marked demo) alert state, so all three states of
+      // the sign can still be read.
+      if (msgPlayer) { msgPlayer.sign.classList.add("rm"); msgPlayer.showStatic(0); }
+      if (amberPlayer) { amberPlayer.sign.classList.add("rm"); amberPlayer.showStatic(1); }
+      if (wxPlayer) { wxPlayer.sign.classList.add("rm"); wxPlayer.showStatic(1); }
+      return;
+    }
+
+    if (forceAlert) {
+      // Screenshot/test hook: ?demo=alert (or #demo-alert) locks the
+      // two alert demos onto their takeover state, standing still.
+      if (msgPlayer) msgPlayer.showStatic(0);
+      if (amberPlayer) amberPlayer.showStatic(1);
+      if (wxPlayer) wxPlayer.showStatic(1);
+      return;
+    }
+
+    players.forEach(function (p) { p.start(); });
+
+    var rzTimer = null;
+    window.addEventListener("resize", function () {
+      if (rzTimer) clearTimeout(rzTimer);
+      rzTimer = setTimeout(function () {
+        players.forEach(function (p) { p.setScene(p.idx, true); });
+      }, 250);
+    });
   })();
 </script>
 </body>
