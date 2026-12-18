@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AOBE Alert — The Lockdown Button for Schools and Workplaces</title>
+<meta name="description" content="The AOBE Alert sign comes with an emergency lockdown button. The words are already written. Three taps fire it. It flashes on every screen that carries the sign. Included in the price.">
+<link rel="icon" type="image/png" href="aobe-alert-logo.png">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #05070d;
+    background: radial-gradient(ellipse at 50% 22%, #0d1524 0%, #05070d 62%);
+    color: #ffffff;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    padding: 44px 20px 30px;
+  }
+
+  .wrap { max-width: 980px; margin: 0 auto; }
+
+  /* ---------- HERO ---------- */
+  .hero { text-align: center; }
+
+  .hero .logo {
+    width: min(560px, 88vw);
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  h1 {
+    margin-top: 24px;
+    font-size: clamp(30px, 7vw, 48px);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .tagline {
+    margin-top: 12px;
+    font-size: clamp(19px, 4.6vw, 27px);
+    font-weight: 700;
+    color: #f5b800;
+  }
+
+  .question {
+    margin: 30px auto 0;
+    max-width: 720px;
+    font-size: clamp(20px, 5vw, 30px);
+    font-weight: 700;
+    line-height: 1.35;
+    color: #ffffff;
+  }
+
+  .question .blue { color: #4da3ff; }
+
+  .backlink {
+    display: inline-block;
+    margin-top: 22px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #4da3ff;
+    text-decoration: none;
+  }
+
+  .backlink:hover { color: #ffd94d; }
+
+  /* ---------- SIGN (same board as the homepage) ---------- */
+  .demo-block { margin: 54px auto 0; }
+
+  .demo-label {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #9aa7b8;
+    margin-bottom: 14px;
+  }
+
+  .sign {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 14px 44px rgba(0, 0, 0, 0.55);
+    background: linear-gradient(180deg, #ffe066 0%, #ffc933 55%, #f5a300 100%);
+    border-bottom: 3px solid #b97e00;
+  }
+
+  .sign .cap {
+    display: table-cell;
+    width: 24%;
+    background: #000000;
+    vertical-align: middle;
+  }
+
+  .sign .cap img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .sign .mid {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: center;
+    padding: 12px 14px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #ffe066 0%, #ffc933 55%, #f5a300 100%);
+  }
+
+  .sign .bbin {
+    display: inline-block;
+    white-space: nowrap;
+    color: #0070f0;
+    font-size: clamp(18px, 4.4vw, 28px);
+    font-weight: 900;
+    line-height: 1.22;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  .sign .lead {
+    background: #b00020;
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 1px 10px;
+    margin-right: 6px;
+    white-space: nowrap;
+  }
+
+  /* Emergency face: the whole middle turns red, the words turn
+     white, and the board flashes until it is cleared. */
+  .sign.emergency { border-bottom: 4px solid #b00020; }
+
+  .sign.emergency .mid {
+    background: linear-gradient(180deg, #d21f3c 0%, #b00020 55%, #8f001a 100%);
+  }
+
+  .sign.emergency .bbin {
+    color: #ffffff;
+    white-space: normal;
+  }
+
+  .sign.emergency { animation: bbflash 2.2s linear infinite; }
+
+  @keyframes bbflash {
+    0% { opacity: 1; } 12% { opacity: .1; } 24% { opacity: 1; }
+    36% { opacity: .1; } 48% { opacity: 1; } 60% { opacity: .1; }
+    72% { opacity: 1; } 84% { opacity: .1; } 96%, 100% { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sign.emergency { animation: none; }
+  }
+
+  .demo-note {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #9aa7b8;
+  }
+
+  /* ---------- FIRE / CLEAR CONTROLS ---------- */
+  .controls {
+    margin: 30px auto 0;
+    max-width: 640px;
+    text-align: center;
+  }
+
+  .fire-btn {
+    display: block;
+    width: 100%;
+    padding: 26px 20px;
+    min-height: 84px;
+    background: #b00020;
+    color: #ffffff;
+    font-size: clamp(20px, 5vw, 28px);
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 3px solid #ff5b74;
+    border-radius: 14px;
+    cursor: pointer;
+    line-height: 1.3;
+  }
+
+  .fire-btn:hover { background: #d21f3c; }
+
+  .fire-btn .progress {
+    display: block;
+    margin-top: 6px;
+    font-size: clamp(15px, 3.8vw, 19px);
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: #ffd94d;
+  }
+
+  .tap-sub {
+    margin-top: 14px;
+    font-size: clamp(15px, 3.8vw, 18px);
+    font-weight: 700;
+    line-height: 1.5;
+    color: #e8edf5;
+  }
+
+  .clear-btn {
+    display: none;
+    width: 100%;
+    margin-top: 18px;
+    padding: 22px 20px;
+    min-height: 72px;
+    background: #0b1220;
+    color: #ffd94d;
+    font-size: clamp(18px, 4.6vw, 24px);
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 3px solid #f5b800;
+    border-radius: 14px;
+    cursor: pointer;
+    line-height: 1.3;
+  }
+
+  .clear-btn:hover { background: #16283f; }
+
+  .clear-btn.show { display: block; }
+
+  .fired-note {
+    display: none;
+    margin-top: 16px;
+    font-size: clamp(15px, 3.8vw, 18px);
+    font-weight: 700;
+    line-height: 1.55;
+    color: #ff8fa0;
+  }
+
+  .fired-note.show { display: block; }
+
+  /* ---------- SECTIONS ---------- */
+  section.block {
+    margin: 76px auto 0;
+    border-top: 1px solid #22314a;
+    padding-top: 52px;
+  }
+
+  .kicker {
+    text-align: center;
+    font-size: clamp(13px, 3.4vw, 16px);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #f5b800;
+    font-weight: 700;
+  }
+
+  h2 {
+    text-align: center;
+    margin-top: 14px;
+    font-size: clamp(26px, 6.2vw, 40px);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.18;
+  }
+
+  .sub {
+    margin: 16px auto 0;
+    max-width: 620px;
+    text-align: center;
+    font-size: clamp(15px, 3.8vw, 18px);
+    line-height: 1.55;
+    color: #c3cedd;
+  }
+
+  .plain {
+    max-width: 760px;
+    margin: 36px auto 0;
+    background: #0b1220;
+    border: 1px solid #22314a;
+    border-radius: 14px;
+    padding: 30px 30px 22px;
+  }
+
+  .plain li {
+    list-style: none;
+    font-size: clamp(16px, 4vw, 18px);
+    line-height: 1.55;
+    color: #e8edf5;
+    padding: 11px 0 11px 30px;
+    position: relative;
+    border-bottom: 1px solid #1a2740;
+  }
+
+  .plain li:last-child { border-bottom: none; }
+
+  .plain li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 20px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #f5b800;
+  }
+
+  .plain li strong { color: #ffd94d; }
+
+  .honest {
+    max-width: 760px;
+    margin: 20px auto 0;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #9aa7b8;
+  }
+
+  .framing {
+    max-width: 760px;
+    margin: 30px auto 0;
+    text-align: center;
+    font-size: clamp(17px, 4.2vw, 21px);
+    font-weight: 700;
+    line-height: 1.55;
+    color: #ffd94d;
+    border: 2px solid #f5a300;
+    border-radius: 14px;
+    padding: 22px 26px;
+    background: rgba(245, 163, 0, .08);
+  }
+
+  /* ---------- PRICE / SIGN UP ---------- */
+  .prices {
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 38px;
+  }
+
+  .price-btn {
+    display: inline-block;
+    padding: 18px 40px;
+    min-height: 60px;
+    background: #f5b800;
+    color: #10131a;
+    font-size: clamp(17px, 4.4vw, 20px);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    border: 2px solid #f5b800;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+
+  .price-btn:hover {
+    background: #ffd94d;
+    border-color: #ffd94d;
+  }
+
+  .price-btn small {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .soon {
+    text-align: center;
+    margin-top: 20px;
+    font-size: clamp(17px, 4.4vw, 20px);
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #f5b800;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    margin-top: 80px;
+    text-align: center;
+    border-top: 1px solid #22314a;
+    padding-top: 34px;
+  }
+
+  footer .sponsor {
+    font-size: 15px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #9aa7b8;
+  }
+
+  footer .sponsor-logo {
+    width: 190px;
+    height: auto;
+    display: block;
+    margin: 14px auto 0;
+  }
+
+  footer .copy {
+    margin-top: 22px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: #6b7686;
+  }
+
+  @media (max-width: 560px) {
+    .plain { padding: 22px 18px 14px; }
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-F1NNMTEV93"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-F1NNMTEV93');
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <img class="logo" src="aobe-alert-logo.png" alt="AOBE Alert — gold AOBE emblem with a red alert light">
+    <h1>The Lockdown Button</h1>
+    <p class="tagline">It comes with the sign. Nothing extra.</p>
+    <p class="question">Your people are at their screens all day, with their phones put away. <span class="blue">If something happens, how do they know?</span></p>
+    <a class="backlink" href="index.html">&larr; Back to AOBE Alert</a>
+  </header>
+
+  <!-- TRY IT -->
+  <div class="demo-block">
+    <p class="demo-label">Try It — This Is a Demo</p>
+    <div class="sign" id="demoSign" aria-label="Demo of the AOBE Alert sign with the lockdown button">
+      <div class="cap"><img src="aobe-alert-logo.png" alt="AOBE Alert"></div>
+      <div class="mid"><span class="bbin" id="demoText">Welcome — this is your sign</span></div>
+      <div class="cap"><img src="aobe-alert-logo.png" alt="AOBE Alert"></div>
+    </div>
+
+    <div class="controls">
+      <button class="fire-btn" id="fireBtn" type="button">
+        Emergency Lockdown In Place
+        <span class="progress" id="fireProgress"></span>
+      </button>
+      <p class="tap-sub" id="tapSub">Tap 3 times — half a second apart — to fire. One tap alone never fires it.</p>
+      <button class="clear-btn" id="clearBtn" type="button">Clear — Restore the Sign</button>
+      <p class="fired-note" id="firedNote">That is what every screen shows. Only the admin can clear it — one push, below.</p>
+    </div>
+
+    <p class="demo-note">This is a demo. Nothing here is a real emergency, and nothing leaves this page.</p>
+  </div>
+
+  <!-- WHAT IT IS -->
+  <section class="block">
+    <p class="kicker">What it is</p>
+    <h2>A button that comes with the sign</h2>
+    <p class="sub">The AOBE Alert sign carries your message every day. It also carries an emergency lockdown button — and the button is <strong style="color:#ffd94d;">included in the standard price</strong>. $19.77 a month on a 12-month term, or $15.99 a month on a 24-month term. Nothing extra for the button.</p>
+    <ul class="plain">
+      <li><strong>The words are already written.</strong> The message says EMERGENCY LOCKDOWN IN PLACE. Nobody has to type anything in the moment.</li>
+      <li><strong>It reaches every screen.</strong> When it fires, the message flashes on every screen that carries your sign — every classroom, office, and desk — within about a minute. The sign checks every 60 seconds.</li>
+      <li><strong>It cannot go off by accident.</strong> Firing takes three taps, half a second apart. It has to be on purpose. One tap alone never fires it.</li>
+      <li><strong>Few can clear it. Many can fire it.</strong> The people you choose can fire it. Only the admin — a couple of people — can clear it or change the wording.</li>
+      <li><strong>Every firing is written down.</strong> The log shows who fired it, and when. Nothing is hidden.</li>
+    </ul>
+  </section>
+
+  <!-- SCHOOLS -->
+  <section class="block">
+    <p class="kicker">For schools</p>
+    <h2>One school. One sign. One button.</h2>
+    <p class="sub">A lockdown is a building event. So the sign is set up per school — never for a whole district at once.</p>
+    <ul class="plain">
+      <li><strong>Each school gets its own sign</strong> — its own button, its own logins, its own log.</li>
+      <li><strong>One school firing never alarms another.</strong> Your building's emergency stays in your building.</li>
+      <li><strong>The price is agreed per school, in writing</strong> — the per-school price and the number of schools, before anything is installed.</li>
+      <li><strong>Install help is included.</strong> We help you put it up, or we give you plain steps to follow.</li>
+      <li><strong>Adding or removing a person is simple.</strong> A teacher leaves, you take their access away in a minute. A new teacher starts, you add them the same way.</li>
+    </ul>
+    <p class="framing">It is just an added security measure for children. We are not involved with their system or anything like that. It&rsquo;s just extra — and it comes with the subscription.</p>
+  </section>
+
+  <!-- WORKPLACES -->
+  <section class="block">
+    <p class="kicker">For workplaces</p>
+    <h2>Companies get the same button</h2>
+    <p class="sub">Offices. Warehouses. Distribution centers. Any place where people work at screens and phones stay put away. The same button, the same sign, the same price — your people see the order the moment it fires, and they follow the plan you already have.</p>
+  </section>
+
+  <!-- HONEST LIMITS -->
+  <section class="block">
+    <p class="kicker">Plain about what it is</p>
+    <h2>What it is — and what it is not</h2>
+    <ul class="plain">
+      <li><strong>It is an added layer.</strong> A display on the screens your people already look at. Nothing more, and we will not sell it as more.</li>
+      <li><strong>It works alongside your protocol.</strong> Your school or company already has a lockdown plan. This does not replace it. It carries the order to the screens, and your people follow your plan.</li>
+      <li><strong>It is not a lockdown system.</strong> It does not lock doors. It does not call anyone. It shows the words, fast, on every screen that carries the sign.</li>
+      <li><strong>It needs the basics.</strong> Internet, power, and a page open on the screen. If the power is out, the screen is dark — for this and for everything else.</li>
+    </ul>
+    <p class="honest">For emergency information and instructions, always follow your own protocol and official sources.</p>
+  </section>
+
+  <!-- SIGN UP -->
+  <section class="block">
+    <p class="kicker">Get the sign</p>
+    <h2>The button comes with it</h2>
+    <p class="sub">One price. The sign, the alerts, and the lockdown button — all of it.</p>
+    <div class="prices">
+      <a class="price-btn" href="https://buy.stripe.com/dRmbJ17M27xo0Km4900gw0h">$19.77 a month<small>12 months &middot; marks on</small></a>
+      <a class="price-btn" href="https://buy.stripe.com/cNieVdgiy5pg64G6h80gw0i">$15.99 a month<small>24 months &middot; marks on</small></a>
+      <a class="price-btn" href="https://buy.stripe.com/fZu3cvaYe7xoeBc0WO0gw0j">$24.77 a month<small>12 months &middot; marks off your message</small></a>
+      <a class="price-btn" href="https://buy.stripe.com/28EaEX1nE8Bsct47lc0gw0k">$20.99 a month<small>24 months &middot; marks off your message</small></a>
+    </div>
+    <p class="soon">Patent pending — U.S. Application # 64/222,408</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="sponsor">Sponsored by AOBE Inc.</p>
+    <img class="sponsor-logo" src="aobe-logo-gold.png" alt="AOBE — gold emblem">
+    <p class="copy">&copy; 2026 AOBE Incorporated &middot; Laporte, Colorado</p>
+  </footer>
+
+</div>
+
+<script>
+  // The try-it demo runs the REAL firing rule, right here in the
+  // page — the same rule the real button uses:
+  //   * THREE taps fire it.
+  //   * Taps must land at least half a second apart. A faster tap
+  //     does not count, and it does not wipe out the taps before it.
+  //   * Wait more than about 5 seconds between taps and the count
+  //     quietly starts over.
+  //   * One tap alone can never fire it.
+  // Clearing is the other way on purpose: one push, admin only.
+  // This demo is pure client-side — no server calls, no real state.
+  (function () {
+    var TAPS_NEEDED = 3;
+    var MIN_GAP_MS = 500;
+    var EXPIRY_MS = 5000;
+
+    var sign = document.getElementById("demoSign");
+    var text = document.getElementById("demoText");
+    var fireBtn = document.getElementById("fireBtn");
+    var progress = document.getElementById("fireProgress");
+    var tapSub = document.getElementById("tapSub");
+    var clearBtn = document.getElementById("clearBtn");
+    var firedNote = document.getElementById("firedNote");
+
+    var NORMAL_TEXT = "Welcome \u2014 this is your sign";
+    var NORMAL_SUB = "Tap 3 times \u2014 half a second apart \u2014 to fire. One tap alone never fires it.";
+
+    var count = 0;
+    var lastTap = 0;
+    var expiryTimer = null;
+    var fired = false;
+
+    function resetCount() {
+      count = 0;
+      lastTap = 0;
+      progress.textContent = "";
+      if (expiryTimer) { clearTimeout(expiryTimer); expiryTimer = null; }
+    }
+
+    function armExpiry() {
+      if (expiryTimer) clearTimeout(expiryTimer);
+      expiryTimer = setTimeout(function () {
+        expiryTimer = null;
+        if (!fired) resetCount();
+      }, EXPIRY_MS);
+    }
+
+    function fire() {
+      fired = true;
+      resetCount();
+      sign.classList.add("emergency");
+      text.innerHTML = '<span class="lead">Demo</span> Emergency Lockdown In Place';
+      fireBtn.style.display = "none";
+      tapSub.style.display = "none";
+      firedNote.classList.add("show");
+      clearBtn.classList.add("show");
+    }
+
+    fireBtn.addEventListener("click", function () {
+      if (fired) return;
+      var now = Date.now();
+      if (lastTap && now - lastTap < MIN_GAP_MS) {
+        // Too fast — this tap does not count, and the count stands.
+        return;
+      }
+      if (lastTap && now - lastTap > EXPIRY_MS) {
+        // The pause ran out — start the count over with this tap.
+        resetCount();
+      }
+      lastTap = now;
+      count += 1;
+      if (count >= TAPS_NEEDED) {
+        fire();
+        return;
+      }
+      progress.textContent = count + " OF 3 \u2014 TAP AGAIN";
+      armExpiry();
+    });
+
+    clearBtn.addEventListener("click", function () {
+      // Clear is one push. Deliberate the other way: slow to fire,
+      // fast to stand down — and on the real sign, admin only.
+      fired = false;
+      resetCount();
+      sign.classList.remove("emergency");
+      text.textContent = NORMAL_TEXT;
+      fireBtn.style.display = "";
+      tapSub.style.display = "";
+      tapSub.textContent = NORMAL_SUB;
+      firedNote.classList.remove("show");
+      clearBtn.classList.remove("show");
+    });
+  })();
+</script>
+</body>
+</html>
