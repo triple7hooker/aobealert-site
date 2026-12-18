@@ -373,6 +373,171 @@
   @media (max-width: 560px) {
     .plain { padding: 22px 18px 14px; }
   }
+
+  /* ---------- TEST DRIVE ---------- */
+  .td-sign .bbin { will-change: transform; }
+
+  .td-sign.long .bbin { font-size: clamp(13px, 3.1vw, 19px); }
+
+  .td-sign.bb-run .bbin {
+    transform: translateX(calc(-1 * var(--bbshift, 0px)));
+    transition: transform var(--bbdur, 6s) linear;
+  }
+
+  .td-sign.bb-flash { animation: bbflash 2.9s linear 1; }
+
+  .td-sign.alert { border-bottom: 4px solid #b00020; }
+
+  .td-sign.alert.bb-flash { animation-duration: 2.2s; }
+
+  .td-sign.rm .bbin { white-space: normal; }
+
+  .td-controls {
+    max-width: 640px;
+    margin: 26px auto 0;
+    text-align: center;
+  }
+
+  .td-controls label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #9aa7b8;
+    margin-bottom: 10px;
+  }
+
+  .td-input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 17px;
+    line-height: 1.4;
+    border-radius: 10px;
+    border: 2px solid #22314a;
+    background: #0b1220;
+    color: #ffffff;
+    font-family: inherit;
+    resize: vertical;
+  }
+
+  .td-input:focus { outline: none; border-color: #f5b800; }
+
+  .td-count {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #9aa7b8;
+    text-align: right;
+  }
+
+  .td-count.full { color: #ffd94d; }
+
+  .td-btnrow {
+    display: flex;
+    gap: 14px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .td-btn {
+    flex: 1 1 200px;
+    padding: 16px 18px;
+    min-height: 60px;
+    border-radius: 10px;
+    border: 2px solid #f5b800;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    line-height: 1.3;
+  }
+
+  .td-btn small {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .td-btn.update { background: #f5b800; color: #10131a; }
+
+  .td-btn.save { background: transparent; color: #ffd94d; }
+
+  .td-btn:hover { filter: brightness(1.1); }
+
+  .td-btn[disabled] { opacity: .55; cursor: default; }
+
+  .td-status {
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #c3cedd;
+    min-height: 1.5em;
+  }
+
+  .td-sound {
+    margin-top: 26px;
+    border: 1px solid #22314a;
+    border-radius: 14px;
+    padding: 20px;
+    background: #0b1220;
+  }
+
+  .td-switchrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .td-switchlabel { font-size: 17px; font-weight: 800; }
+
+  .td-switch {
+    min-width: 110px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    border: 2px solid #f5b800;
+    background: transparent;
+    color: #ffd94d;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+  }
+
+  .td-switch[aria-checked="true"] { background: #f5b800; color: #10131a; }
+
+  .td-caption {
+    margin-top: 12px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: #9aa7b8;
+  }
+
+  .td-test {
+    margin-top: 22px;
+    width: 100%;
+    padding: 18px 20px;
+    min-height: 64px;
+    background: #b00020;
+    color: #ffffff;
+    border: 3px solid #ff5b74;
+    border-radius: 12px;
+    font-size: clamp(17px, 4.4vw, 21px);
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    line-height: 1.3;
+  }
+
+  .td-test:hover { background: #d21f3c; }
+
+  .td-test[disabled] { opacity: .55; cursor: default; }
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-F1NNMTEV93"></script>
@@ -432,6 +597,41 @@
       <div style="margin:26px auto 0;max-width:560px;text-align:center;border:3px solid #f5a300;border-radius:14px;padding:20px 24px;background:rgba(245,163,0,.10)">
         <span style="font-size:clamp(20px,3.4vw,30px);font-weight:900;letter-spacing:.03em;color:#ffc933">Because saving lives matters.</span>
       </div>
+  </div>
+
+  <!-- TEST DRIVE -->
+  <div class="demo-block">
+    <div class="demo-item">
+      <p class="demo-label">Test Drive — Try the Whole Sign</p>
+      <div class="sign td-sign" id="tdSign" aria-label="Test drive sign — type a message and see it on the sign">
+        <div class="cap"><img src="aobe-alert-logo.png" alt="AOBE Alert"></div>
+        <div class="mid"><span class="bbin" id="tdText">Main Street Hardware &middot; Open 8 to 6</span></div>
+        <div class="cap"><img src="aobe-alert-logo.png" alt="AOBE Alert"></div>
+      </div>
+    </div>
+
+    <div class="td-controls">
+      <label for="tdInput">Type your message</label>
+      <textarea class="td-input" id="tdInput" rows="2" maxlength="177">Main Street Hardware &middot; Open 8 to 6</textarea>
+      <p class="td-count" id="tdCount">0 / 177</p>
+      <div class="td-btnrow">
+        <button class="td-btn update" id="tdUpdate" type="button">Update<small>See it on the sign</small></button>
+        <button class="td-btn save" id="tdSave" type="button">Save<small>Keep it as my message</small></button>
+      </div>
+      <p class="td-status" id="tdStatus">That is the whole job: type it, update the sign, save it. Try it.</p>
+
+      <div class="td-sound">
+        <div class="td-switchrow">
+          <span class="td-switchlabel">Alert sound</span>
+          <button class="td-switch" id="tdSound" type="button" role="switch" aria-checked="false">OFF</button>
+        </div>
+        <p class="td-caption">Your choice. Off if you want it quiet — the sound is yours to set.</p>
+      </div>
+
+      <button class="td-test" id="tdTest" type="button">Test Alert — See a Takeover</button>
+      <p class="td-status">Press it. The sign drops your message, shows a test alert, then puts your saved message back — all on its own.</p>
+    </div>
+    <p class="demo-note">This is a test drive. Nothing here is a real alert, and nothing leaves this page.</p>
   </div>
 
   <!-- FOR SCHOOLS AND WORKPLACES -->
@@ -683,6 +883,236 @@
       if (rzTimer) clearTimeout(rzTimer);
       rzTimer = setTimeout(function () {
         players.forEach(function (p) { p.setScene(p.idx, true); });
+      }, 250);
+    });
+  })();
+</script>
+<script>
+  // TEST DRIVE — the whole sign, in the visitor's hands, before
+  // they buy. Same steps a buyer takes:
+  //   1. TYPE a message (177 characters, every one counts — the
+  //      real limit, hard-stopped here just like the real sign).
+  //   2. UPDATE puts the words on the sign so they can see them.
+  //   3. SAVE keeps the words as "their message" — the one the
+  //      sign comes back to after a test, every time.
+  //   4. The SOUND switch is theirs: ON, a test makes the tone;
+  //      OFF, it runs quiet. It starts OFF, like the real sign.
+  //   5. TEST ALERT runs the whole story: the sign flashes, the
+  //      test takes over, holds, and their SAVED message comes
+  //      back on its own.
+  // The tone is the product's own: a generated tone stepping
+  // between 660Hz and 880Hz for about 2 seconds — never the
+  // FCC-restricted EAS pair. Pure client-side; no server calls.
+  (function () {
+    var LIMIT = 177;
+    var FALLBACK = "Your message here";
+    var TEST_LEAD = "\u26A0 TEST \u2014 WEATHER ALERT";
+    var TEST_TXT = "TEST \u2014 This is only a test. In a real warning, the National Weather Service words show here, word for word. Your message comes back when it is over. TEST";
+
+    var sign = document.getElementById("tdSign");
+    var bbin = document.getElementById("tdText");
+    var mid = sign.querySelector(".mid");
+    var input = document.getElementById("tdInput");
+    var count = document.getElementById("tdCount");
+    var updBtn = document.getElementById("tdUpdate");
+    var saveBtn = document.getElementById("tdSave");
+    var status = document.getElementById("tdStatus");
+    var soundBtn = document.getElementById("tdSound");
+    var testBtn = document.getElementById("tdTest");
+
+    // Shared with the lockdown demo on its page: once a visitor
+    // SAVES a message, window.AOBE_TD.saved holds it, and the
+    // lockdown sign comes back to it on CLEAR.
+    window.AOBE_TD = window.AOBE_TD || { saved: null };
+
+    var saved = input.value || FALLBACK;
+    var shown = saved;
+    var soundOn = false;
+    var testing = false;
+    var timer = null;
+    var shift = 0, dur = 0, hold = 0;
+
+    var reduced = window.matchMedia &&
+      matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) sign.classList.add("rm");
+
+    function stopTimer() {
+      if (timer) { clearTimeout(timer); timer = null; }
+    }
+
+    function after(ms, fn) {
+      stopTimer();
+      timer = setTimeout(function () { timer = null; fn(); }, ms);
+    }
+
+    function esc(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;");
+    }
+
+    function typedText() {
+      var v = input.value;
+      if (v.length > LIMIT) { v = v.slice(0, LIMIT); input.value = v; }
+      return v.trim() ? v : FALLBACK;
+    }
+
+    function updateCount() {
+      var n = input.value.length;
+      if (n > LIMIT) { input.value = input.value.slice(0, LIMIT); n = LIMIT; }
+      count.textContent = n + " / " + LIMIT;
+      count.classList.toggle("full", n >= LIMIT);
+    }
+
+    function measure() {
+      mid.style.textAlign = "center";
+      var words = (bbin.textContent || "").trim().split(/\s+/)
+        .filter(Boolean).length;
+      hold = 10000 + Math.round(words / 2.5) * 1000;
+      var over = bbin.offsetWidth - (mid.clientWidth - 20);
+      shift = 0;
+      dur = 0;
+      if (over > 0 && !reduced) {
+        shift = over + 10;
+        dur = Math.max(4000, Math.round(shift / 35) * 1000);
+        mid.style.textAlign = "left";
+        sign.style.setProperty("--bbshift", shift + "px");
+        sign.style.setProperty("--bbdur", (dur / 1000) + "s");
+      }
+    }
+
+    function setScene(text, alert, lead) {
+      sign.classList.toggle("alert", !!alert);
+      sign.classList.toggle("long", text.length > 55);
+      bbin.innerHTML = (lead
+        ? '<span class="lead">' + lead + "</span> "
+        : "") + esc(text);
+      measure();
+    }
+
+    function flashLoop() {
+      sign.classList.remove("bb-run");
+      void sign.offsetWidth;
+      sign.classList.add("bb-flash");
+      after(2900, function () {
+        sign.classList.remove("bb-flash");
+        if (shift > 0) {
+          void sign.offsetWidth;
+          sign.classList.add("bb-run");
+        }
+        after(dur + hold, flashLoop);
+      });
+    }
+
+    function showMessage(msg) {
+      shown = msg;
+      setScene(msg, false, null);
+      if (!reduced) flashLoop();
+    }
+
+    function setDisabled(on) {
+      updBtn.disabled = on;
+      saveBtn.disabled = on;
+      testBtn.disabled = on;
+    }
+
+    function playTone() {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      var ctx = playTone.ctx || (playTone.ctx = new Ctx());
+      if (ctx.state === "suspended" && ctx.resume) ctx.resume();
+      var t0 = ctx.currentTime + 0.02;
+      var step = 0.2, total = 2.0, i = 0, t;
+      for (t = t0; t < t0 + total - 0.001; t += step, i++) {
+        var o = ctx.createOscillator();
+        var g = ctx.createGain();
+        o.type = "sine";
+        o.frequency.value = (i % 2 === 0) ? 660 : 880;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.18, t + 0.02);
+        g.gain.setValueAtTime(0.18, t + step - 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + step);
+        o.connect(g);
+        g.connect(ctx.destination);
+        o.start(t);
+        o.stop(t + step + 0.02);
+      }
+    }
+
+    function runTest() {
+      if (testing) return;
+      testing = true;
+      setDisabled(true);
+      stopTimer();
+      sign.classList.remove("bb-run", "bb-flash");
+      if (soundOn) playTone();
+      status.textContent = "Test running. Watch the sign \u2014 then your saved message comes back on its own.";
+      setScene(TEST_TXT, true, TEST_LEAD);
+      var restore = function () {
+        testing = false;
+        setDisabled(false);
+        showMessage(saved);
+        status.textContent = "Test over. Your saved message is back \u2014 that is just how the real sign does it.";
+      };
+      if (reduced) { after(6000, restore); return; }
+      void sign.offsetWidth;
+      sign.classList.add("bb-flash");
+      after(2200, function () {
+        sign.classList.remove("bb-flash");
+        if (shift > 0) {
+          void sign.offsetWidth;
+          sign.classList.add("bb-run");
+        }
+        after(dur + 5000, restore);
+      });
+    }
+
+    input.addEventListener("input", function () {
+      updateCount();
+      if (!testing) {
+        status.textContent = "Tap UPDATE to see it on the sign. Tap SAVE to keep it as your message.";
+      }
+    });
+
+    updBtn.addEventListener("click", function () {
+      if (testing) return;
+      showMessage(typedText());
+      status.textContent = "On the sign now. If you like it, tap SAVE to keep it as your message.";
+    });
+
+    saveBtn.addEventListener("click", function () {
+      if (testing) return;
+      saved = typedText();
+      window.AOBE_TD.saved = saved;
+      showMessage(saved);
+      // On the lockdown page, the lockdown demo's sign comes back
+      // to this saved message too (set now if it is sitting idle).
+      var lt = document.getElementById("demoText");
+      var ls = document.getElementById("demoSign");
+      if (lt && ls && !ls.classList.contains("emergency")) {
+        lt.textContent = saved;
+      }
+      status.textContent = "Saved. That is your message now \u2014 it is the one that comes back after a test.";
+    });
+
+    soundBtn.addEventListener("click", function () {
+      soundOn = !soundOn;
+      soundBtn.textContent = soundOn ? "ON" : "OFF";
+      soundBtn.setAttribute("aria-checked", soundOn ? "true" : "false");
+      status.textContent = soundOn
+        ? "Sound is ON. Run the test and you will hear it."
+        : "Sound is OFF. The sign still works \u2014 it just stays quiet.";
+    });
+
+    testBtn.addEventListener("click", runTest);
+
+    updateCount();
+    showMessage(saved);
+
+    var rzTimer = null;
+    window.addEventListener("resize", function () {
+      if (rzTimer) clearTimeout(rzTimer);
+      rzTimer = setTimeout(function () {
+        if (!testing) showMessage(shown);
       }, 250);
     });
   })();
