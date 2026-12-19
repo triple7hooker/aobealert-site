@@ -9,6 +9,11 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
+  /* The signs run full-bleed (100vw). Clip any horizontal
+     overflow so the 100vw scrollbar allowance can never open
+     a horizontal scrollbar. */
+  html, body { overflow-x: hidden; }
+
   body {
     background: #05070d;
     background: radial-gradient(ellipse at 50% 22%, #0d1524 0%, #05070d 62%);
@@ -73,10 +78,16 @@
 
   .sign {
     display: table;
-    width: 100%;
+    /* Full-bleed: the sign spans the whole screen, edge to edge,
+       like the billboard on aobestats.com — it breaks out of the
+       centered 980px column and the page side padding on phone
+       and desktop alike. Everything else stays in the column. */
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
     table-layout: fixed;
     border-spacing: 0;
-    border-radius: 12px;
+    border-radius: 0;
     overflow: hidden;
     box-shadow: 0 14px 44px rgba(0, 0, 0, 0.55);
     background: linear-gradient(180deg, #ffe066 0%, #ffc933 55%, #f5a300 100%);
